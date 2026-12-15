@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 24" width="54" height="24" role="img" aria-labelledby="title">
+  <title id="title">MIT</title>
+  <rect x="0.5" y="0.5" width="53" height="23" rx="7" fill="#24272d" stroke="#737982"/>
+  <g fill="none" stroke="#bfc4cc" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="m13.5 6.5 4.5 2v3.6c0 2.7-1.7 4.5-4.5 5.5-2.8-1-4.5-2.8-4.5-5.5V8.5l4.5-2Z"/><path d="m11.5 12 1.3 1.4 2.7-3"/></g>
+  <text x="25" y="15.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#f0f3f6">MIT</text>
+</svg>

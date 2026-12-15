@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 24" width="70" height="24" role="img" aria-labelledby="title">
+  <title id="title">Win32</title>
+  <rect x="0.5" y="0.5" width="69" height="23" rx="7" fill="#24272d" stroke="#737982"/>
+  <g fill="none" stroke="#bfc4cc" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="7.5" width="12" height="9" rx="2"/><path d="M7.5 10.5h12m-9.5 3h4.5"/></g>
+  <text x="25" y="15.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#f0f3f6">Win32</text>
+</svg>
