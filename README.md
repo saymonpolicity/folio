@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme-assets/folio.svg" alt="folio icon" width="96" height="96">
+  <img src="docs/readme-assets/folio.png" alt="folio app icon" width="64" height="64">
 </p>
 
 <h1 align="center">folio</h1>
