@@ -1,0 +1,23 @@
+[package]
+name = "folio"
+version = "0.2.11"
+edition = "2021"
+license = "MIT"
+publish = false
+autotests = false
+
+[features]
+ui-language-test = []
+fast-plain-editor = []
+
+[[bin]]
+name = "folio"
+path = "src/main.rs"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = "s"
+incremental = false

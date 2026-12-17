@@ -1,0 +1,6 @@
+Folio large-file experiment. This does not install or replace folio.
+Commit: a460fc531ecaf7ba952e2193271bf4086ab45e3d
+Run Launch-Preview.cmd to keep its files and draft profile separate.
+The feature is active in this EXE only for large plain documents with word wrap.
+See folio-large-file-performance-win11.md for limits and measured tradeoffs.
+SHA-256: 7C5CC02AA6368A84D2D7C4B3334A370EF6E66A4A59CFFD52983D2E022A54B94B

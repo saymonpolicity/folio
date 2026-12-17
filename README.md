@@ -1,48 +1,29 @@
-<p align="center">
-  <img src="docs/readme-assets/folio.png" alt="folio app icon" width="64" height="64">
-</p>
+# folio
 
-<h1 align="center">folio</h1>
+Небольшой нативный редактор для Windows 11 x64. Независимый проект на Rust, без браузерного движка и установщика. Не заменяет системный Блокнот, не меняет ассоциации и не требует прав администратора.
 
-<p align="center">
-  <strong>A small, native text editor for Windows 11.</strong><br>
-  Inspired by Notepad. Written in Rust.
-</p>
+Интерфейс автоматически выбирает русский или английский по [языку интерфейса Windows](docs/language.md).
 
-<p align="center">
-  <a href="#getting-started">Get started</a> ·
-  <a href="#editing">Editing</a> ·
-  <a href="#building-from-source">Build from source</a>
-</p>
+## Запуск
 
-Jot something down, close the window, and come back to the same tab. You don't have to name a file to keep a note.
+Распакуйте ZIP и запустите **folio.exe**. Для привычного сеанса сначала закройте предыдущую сборку редактора обычным способом. Одновременно открытое старое окно не закрывается и не перезаписывается: если основной профиль уже занят, новое окно получает отдельный сеанс.
 
-## Getting started
+- Ctrl+N — вкладка, Ctrl+O — открыть, Ctrl+S — сохранить, Ctrl+Shift+S — сохранить как. Вкладки можно перемещать мышью.
+- Ctrl+F — поиск, Ctrl+H — замена, Ctrl+G — переход к строке.
+- Панель форматирования видна и в обычном тексте. Щелчок не меняет документ без явного выбора «Включить Markdown». **Просмотр → Markdown** или Ctrl+Shift+M тоже переключает режим; на новом профиле даже .md открывается как текст. [Панель и компактный режим](docs/format-toolbar.md).
+- Ctrl+W — закрыть вкладку. У изменённой вкладки диалог следует теме и даёт сохранить, не сохранять или отменить. [Устройство диалога](docs/save-dialog.md) и [проверка фона в 0.2.3](docs/modal-paint-regression.md).
+- Ctrl+, — настройки. «Открытие файлов» и «При запуске Блокнота» раскрываются так же, как тема. [Варианты и клавиши](docs/settings-choices.md). Страница настроек использует [оттенок активной вкладки поверх Mica Alt](docs/settings-backdrop.md). [Фабричные шрифты Блокнота](docs/fonts.md). Ctrl+колесо — масштаб. Плавная прокрутка учитывает системное отключение анимаций.
+- В командной строке можно открыть несколько файлов: `folio.exe notes.txt draft.md`. Параметр `--new-window` запускает отдельное окно.
 
-On **Windows 11 x64**, extract the app ZIP and run `folio.exe`. There's no installer, and your file associations stay as they are. If you only have the source, [build it with Cargo](#building-from-source).
+Открытие файлов: чтение и подготовка текста выполняются в фоне. [Тесты на 20–100 МиБ и отмена открытия](docs/large-text.md). [Первые замеры 0.2.9](docs/open-performance.md).
 
-```powershell
-.\folio.exe notes.txt draft.md
-.\folio.exe --new-window "meeting notes.txt"
-```
+## Сеанс и данные
 
-## Editing
+При закрытии окна вкладки, включая несохранённые правки, по умолчанию сохраняются локально **отдельно от документов**. Чтобы исключить потерю черновиков, имя каталога совместимости прежнее: `%LOCALAPPDATA%\RustNotepad`. Для отдельного профиля задайте `FOLIO_PROFILE`. Переменная окружения `RUST_NOTEPAD_PROFILE` оставлена как резервная для совместимости; задавайте только абсолютный путь. Закрытие отдельной вкладки с отказом от сохранения удаляет её из сеанса. Черновики **не зашифрованы**. Для важных документов сохраняйте сам файл, а не только сеанс. Подробности в [формате хранения](docs/storage.md) и [замерах фоновой записи и восстановления](docs/session-performance.md).
 
-- **Pick up where you left off.** folio restores open tabs, unsaved text, selections, and scroll positions by default. Changes to an existing file stay in your draft until you save.
-- **Plain text first.** Even `.md` files open as source. Turn on editable formatting with **View → Markdown** (`Ctrl+Shift+M`). The file stays Markdown.
-- **At home on Windows.** Light and dark themes use Mica Alt where available. Smooth wheel scrolling follows your Windows animation setting; hold `Ctrl` while scrolling to zoom.
+## Сборка из исходников
 
-Use `Ctrl+F` to find, `Ctrl+H` to replace, `Ctrl+G` to jump to a line, and `F5` to insert the date and time.
-
-## Where drafts live
-
-Closing the **window** keeps the session. Closing a **tab** and choosing to discard changes removes it from the session.
-
-Session files are stored **unencrypted** in `%LOCALAPPDATA%\RustNotepad`. The old folder name keeps previous drafts accessible. Save important work to a file and keep the session folder out of bug reports.
-
-## Building from source
-
-Use stable Rust for `x86_64-pc-windows-gnu` with its linker. From the repository root, run:
+Установите Rust stable x86_64-pc-windows-gnu со штатным компоновщиком. В терминале из корня:
 
 ```powershell
 cargo test --locked --offline
@@ -50,21 +31,14 @@ cargo build --release --locked --offline
 .\target\release\folio.exe
 ```
 
-There are no third-party Rust crates. The plain-text editor uses a Win32 edit control; formatted tabs use Windows RichEdit.
+Приложение не тянет зависимости из crates.io и не включает исходники или бинарные ресурсы системного Блокнота. Методика и результаты измерений: [docs/QA.md](docs/QA.md). Проверка синтетических сеансов: [docs/storage.md](docs/storage.md).
 
-## Limitations
+## Отличия и границы
 
-Formatted Markdown supports up to 512 KiB of UTF-8 text. Larger documents stay in plain text. Switching between plain text and formatted Markdown resets undo history.
+Это собственная реализация, не официальная сборка Microsoft. Точное совпадение каждого пикселя с оригиналом не подтверждено. Кнопки окна, материал Mica, шрифты и системные диалоги зависят от версии и настроек Windows. Цвет и прозрачность могут меняться при активации, высоком контрасте и отключении эффектов. Учётных записей и облачных функций Copilot нет.
 
-For implementation details, see [storage and recovery](docs/storage.md) and [scrolling](docs/scroll.md) (in Russian).
+Markdown поддерживает базовое форматирование поверх исходного текста, а не полноценный WYSIWYG для сложных вложений, таблиц и изображений. В больших документах доступен текстовый режим. При пересоздании редактора история отмены может сброситься. Проверка правописания зависит от установленных языковых средств Windows. Сеансы проверялись только на синтетических файлах. Физические IME, экранный диктор, смена нескольких мониторов и печать на бумаге полностью не протестированы.
 
-## License
+## Лицензия
 
-folio is an independent project and is not affiliated with Microsoft. Its source code and documentation are available under the [MIT license](LICENSE).
-
-<p align="center">
-  <img src="docs/readme-assets/rust.svg" alt="Rust" width="60" height="24">
-  <img src="docs/readme-assets/win32.svg" alt="Win32" width="70" height="24">
-  <img src="docs/readme-assets/mica-alt.svg" alt="Mica Alt" width="79" height="24">
-  <img src="docs/readme-assets/mit.svg" alt="MIT" width="54" height="24">
-</p>
+Собственные исходники folio и их документация распространяются по MIT, см. LICENSE. Это не даёт прав на чужие товарные знаки, шрифты, ресурсы или компоненты Windows. Приложение использует системные API и установленные системные шрифты; они не включены в поставку. Стандартная библиотека Rust и инструменты сборки имеют собственные условия лицензирования.
